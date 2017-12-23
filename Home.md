@@ -1,1 +1,1 @@
-Welcome to the Shared wiki!
+Справочник к курсу
