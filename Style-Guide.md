@@ -4,18 +4,27 @@
 
 Добавляй отступ на каждую открывающую скобку `{` и удаляй - на каждую закрывающую `}`
 
-### Скобки в условиях и циклах
+![](https://devblog.appriver.com/wp-content/uploads/2015/01/vs-ext-indent-guides1.png)
 
-*Always use {} on control statements.* With Java's control statements such as `if` and `for`, the `{}` braces are technically optional if the body of the control statement contains only a single line. Regardless of this, *always* use the `{}` braces. Always :) The reason is that if you come back later to add additional statements to the bodies, you may forget to add braces, and your code will not work as you expect.
+### Скобки для однострочных блоков
+
+*Всегда* используй `{}` для выделения блоков в условных выражениях и циклах. Хотя технически C# позоляет не ставить скобки, если тело выражения состоит только из одной строки, рекомендуется всегда использовать скобки `{}`
+
+Причина в том, что ты можешь легко забыть добавить скобки, когда решишь усложнить блок и добавить больше строк. В этом случае код перестанет правильно работать
+
+![#c5f015](https://placehold.it/10/f03c15/000000?text=+) Плохо
 
 ```csharp
-if (beepersPresent())
-    pickBeeper();
+if (BeepersPresent())
+    PickBeeper();
 ```
 
+![#c5f015](https://placehold.it/10/c5f015/000000?text=+) Хорошо
+
 ```csharp
-if (beepersPresent()) {
-    pickBeeper();
+if (BeepersPresent()) 
+{
+    PickBeeper();
 }
 ```
 
@@ -26,14 +35,15 @@ if (beepersPresent()) {
 ![#c5f015](https://placehold.it/10/f03c15/000000?text=+) Плохо
 
 ```csharp
-if (beepersPresent()) { pickBeeper(); }
+if (BeepersPresent()) { PickBeeper(); }
 ```
 
 ![#c5f015](https://placehold.it/10/c5f015/000000?text=+) Хорошо
 
 ```csharp
-if (beepersPresent()) {
-    pickBeeper();
+if (BeepersPresent()) 
+{
+    PickBeeper();
 }
 ```
 
@@ -44,31 +54,33 @@ if (beepersPresent()) {
 ![#c5f015](https://placehold.it/10/f03c15/000000?text=+) Плохо
 
 ```csharp
-move();  move();  pickBeeper();
+Move();  Move();  PickBeeper();
 ```
 
 ![#c5f015](https://placehold.it/10/c5f015/000000?text=+) Хорошо
 
 ```csharp
-move();
-move();
-pickBeeper();	
+Move();
+Move();
+PickBeeper();	
 ```
 
 ### Избегай длинных строк
 
 Избегай строк длиной более 100 символов. Длинных строки разбивай на более короткие. Например, с помощью дополнительных переменных
 
-### Строки-разелители
+### Строки-разделители
 
 Разделяй методы, а также группируй выражения с помощью пустых строк
 
 ```csharp
-private void foo() {
+private void Foo() 
+{
 	...
 }
 					// здесь пустая строка-разделитель
-private void bar() {
+private void Bar() 
+{
 	...
 }	
 ```
@@ -88,10 +100,12 @@ private void bar() {
 ![#c5f015](https://placehold.it/10/f03c15/000000?text=+) Плохо
 
 ```csharp
-public class Summator {
+public class Summator 
+{
 	private int sum = 0; // экземплярная переменная
 
-	public int GetSum(int a, int b) {
+	public int GetSum(int a, int b) 
+	{
 		sum = a + b;
 		return sum;
 	}
@@ -101,8 +115,10 @@ public class Summator {
 ![#c5f015](https://placehold.it/10/c5f015/000000?text=+) Хорошо
 
 ```csharp
-public class Summator {
-	public int GetSum(int a, int b) {
+public class Summator 
+{
+	public int GetSum(int a, int b) 
+	{
 		int sum = a + b; // локальная переменная
 		return sum;
 	}
@@ -116,7 +132,8 @@ public class Summator {
 ![#c5f015](https://placehold.it/10/f03c15/000000?text=+) Плохо
 
 ```csharp
-public class Player {
+public class Player 
+{
 	...
 	public Player() {}
 }			
@@ -127,9 +144,11 @@ public class Player {
 Если ты добавляешь в класс вспомогательный метод, который не планируешь вызывать из внешнего кода, то делай его приватным `private` 
 
 ```csharp
-public class Player {
+public class Player 
+{
 	...
-	private double ComputeScoreHelper() {
+	private double ComputeScoreHelper() 
+	{
 		...
 	}
 }
@@ -137,15 +156,64 @@ public class Player {
 
 ### Экземплярные поля против статических
 
-*Статическое поле* класса существует в единственном экземляре и используется совместно всеми объектами этого класса. А *экземплярное поле* у каждого отдельного объекта свое. При проектировании своих классов учитывай, что те данные, которые уникальны для каждого отдельного объекта должны быть экземплярным полем. Это верно даже если в твоей программе всего один экземпляр этого класса
+*Статическое поле* класса существует в единственном экземпляре и используется совместно всеми объектами этого класса. А *экземплярное поле* у каждого отдельного объекта свое. При проектировании своих классов учитывай, что те данные, которые уникальны для каждого отдельного объекта должны быть экземплярным полем. Это верно, даже если в твоей программе всего один экземпляр этого класса
 
 ```csharp
-public class Player {
+public class Player 
+{
 	private static int numberOfLives;  // все игроки используют общий счетчик жизней (плохо)
 	private int numberOfLives;  // каждый игрок имеет свой счетчик жизней (хорошо)
 
-	public Player() {
+	public Player() 
+	{
 		numberOfLives = 10;
+	}
+}
+```
+
+</details>
+
+<details><summary>Методы</summary>
+
+### Именование
+
+Давай методам понятные описательные имена, такие как  `WalkToEdge` или `GrabAllBeepers`. Избегай однобуквенных и бессмысленных имен, как  `X`, `Go` или `Method1`
+
+### Регистр
+
+Пиши имена методов с заглавной буквы и разделяй слова регистром, например, `DoWork` 
+
+### Минимизируй избыточный код
+
+Если один и тот же блок кода повторяется два и более раза, подумай как избавиться от повторов. Например, ты можешь переместить код в метод и вызывать его из обоих мест
+
+### Длинные методы
+
+Каждый метод должен выполнять единственную понятную задачу. Ни один метод не должен делать слишком большую часть общей работы
+
+Если какой-то метод получился слишком большим, разбей его на меньшие подметоды. Если при попытке описать работу метода приходится часто использовать слово `и`, то, вероятно, он делает слишком многое и его следует разбить на части
+
+### Короткие методы
+
+Иногда бывает полезно завести короткий метод, который вызывает другой метод с дополнительными проверками или упрощает его понимание
+
+![#c5f015](https://placehold.it/10/f03c15/000000?text=+) Плохо
+
+```csharp
+private void MakeLeftTurn() 
+{
+	TurnLeft();
+}
+```
+
+![#c5f015](https://placehold.it/10/c5f015/000000?text=+) Хорошо
+
+```csharp
+private void SafePickup() 
+{
+	if (BeepersPresent()) 
+	{
+		PickBeeper();
 	}
 }
 ```
