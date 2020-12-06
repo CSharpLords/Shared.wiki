@@ -6,7 +6,7 @@
 
 Чтобы создать проект, запустите Visual Studio и нажмите кнопку Create a New Project. Иначе открыть окно создания проекта можно через меню File > New > Project
 
-Чтобы создать консольное приложение выберите Console App (.Net Core) или Console App (.Net Framework)
+Чтобы создать консольное приложение, выберите Console App (.Net Core) или Console App (.Net Framework)
 
 ![](https://raw.githubusercontent.com/CSharpLords/Shared/master/resources/img/Create%20Project.png)
 
