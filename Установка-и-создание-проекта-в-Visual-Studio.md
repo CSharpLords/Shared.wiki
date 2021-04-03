@@ -1,4 +1,4 @@
-Скачайте и установите [Visual Studio](https://visualstudio.microsoft.com/ru/vs/). Нам будет достаточно комьюнити-версии
+Скачайте и установите [Visual Studio](https://visualstudio.microsoft.com/vs/). Нам будет достаточно комьюнити-версии
 
 Установите рабочую нагрузку ASP.NET and web development. Позже открыть окно установки рабочих нагрузок можно в меню Tools > Get Tools and Features
 
